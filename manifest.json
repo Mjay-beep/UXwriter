@@ -1,0 +1,20 @@
+{
+  "name": "CX팀 UX Writer",
+  "id": "1593170222534487022",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://script.google.com",
+      "https://script.googleusercontent.com"
+    ],
+    "reasoning": "API 통신을 위해 Google Apps Script 도메인 접근이 필요합니다."
+  }
+}

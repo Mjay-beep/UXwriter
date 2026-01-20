@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CX팀 UX Writer</title>
+  <style>
+    /* Shadcn UI inspired styles - Clean, Modern, Professional */
+    
+    :root {
+      /* Color Tokens */
+      --background: 0 0% 100%;
+      --foreground: 222.2 84% 4.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 222.2 84% 4.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 222.2 84% 4.9%;
+      --primary: 222.2 47.4% 11.2%;
+      --primary-foreground: 210 40% 98%;
+      --secondary: 210 40% 96.1%;
+      --secondary-foreground: 222.2 47.4% 11.2%;
+      --muted: 210 40% 96.1%;
+      --muted-foreground: 215.4 16.3% 46.9%;
+      --accent: 210 40% 96.1%;
+      --accent-foreground: 222.2 47.4% 11.2%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 210 40% 98%;
+      --border: 214.3 31.8% 91.4%;
+      --input: 214.3 31.8% 91.4%;
+      --ring: 222.2 84% 4.9%;
+      --radius: 0.5rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      padding: 1.5rem;
+      max-width: 100%;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .text-muted {
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* Card Component */
+    .card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-header {
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .card-content {
+      padding-top: 0.5rem;
+    }
+
+    /* Preview Area */
+    .preview-area {
+      background: hsl(var(--muted));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 0.875rem;
+      min-height: 100px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: hsl(var(--foreground));
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: inherit;
+    }
+
+    .preview-area.empty {
+      color: hsl(var(--muted-foreground));
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Button Component */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.625rem 1rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      line-height: 1.25rem;
+    }
+
+    .button:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .button-primary {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+    }
+
+    .button-primary:hover:not(:disabled) {
+      background: hsl(222.2 47.4% 8%);
+    }
+
+    .button-secondary {
+      background: hsl(var(--secondary));
+      color: hsl(var(--secondary-foreground));
+      border: 1px solid hsl(var(--border));
+    }
+
+    .button-secondary:hover:not(:disabled) {
+      background: hsl(210 40% 92%);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+    }
+
+    .button-outline:hover:not(:disabled) {
+      background: hsl(var(--accent));
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.6s linear infinite;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Result Section */
+    .result-section {
+      margin-top: 1rem;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .suggestion-box {
+      background: hsl(var(--muted));
+      border-left: 3px solid hsl(var(--primary));
+      border-radius: var(--radius);
+      padding: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .reason-box {
+      background: hsl(210 40% 98%);
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: hsl(var(--secondary));
+      color: hsl(var(--secondary-foreground));
+      margin-bottom: 0.5rem;
+    }
+
+    /* Alert */
+    .alert {
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .alert-error {
+      background: hsl(0 84.2% 97%);
+      border-color: hsl(var(--destructive));
+      color: hsl(var(--destructive));
+    }
+
+    .alert-success {
+      background: hsl(142 76% 96%);
+      border-color: hsl(142 76% 36%);
+      color: hsl(142 76% 26%);
+    }
+
+    /* Spacing utilities */
+    .space-y-2 > * + * {
+      margin-top: 0.5rem;
+    }
+
+    .space-y-4 > * + * {
+      margin-top: 1rem;
+    }
+
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+
+    /* Utility */
+    .hidden {
+      display: none !important;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .gap-2 {
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="mb-4">
+      <h2>CX팀 UX Writer</h2>
+      <p class="text-sm text-muted">AI 기반 UX 라이팅 톤 검수</p>
+    </div>
+
+    <!-- Selection Info Card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="flex items-center justify-between">
+          <h3 class="card-title">선택된 텍스트</h3>
+          <span id="node-name-badge" class="badge hidden"></span>
+        </div>
+        <p class="card-description">Figma에서 텍스트 레이어를 선택하세요</p>
+      </div>
+      <div class="card-content">
+        <div id="preview-text" class="preview-area empty">
+          텍스트 레이어를 선택해주세요
+        </div>
+      </div>
+    </div>
+
+    <!-- Check Button -->
+    <button id="check-btn" class="button button-primary" disabled>
+      <span id="check-btn-text">UX 톤 검수하기</span>
+    </button>
+
+    <!-- Alert Messages -->
+    <div id="alert-container" class="mt-4"></div>
+
+    <!-- Result Section -->
+    <div id="result-section" class="result-section hidden">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">검수 결과</h3>
+        </div>
+        <div class="card-content space-y-4">
+          <!-- Suggestion -->
+          <div>
+            <p class="text-sm text-muted mb-2">✨ 수정 제안</p>
+            <div class="suggestion-box" id="suggestion-text">
+              <!-- API response will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Reason -->
+          <div>
+            <p class="text-sm text-muted mb-2">💡 수정 이유</p>
+            <div class="reason-box" id="reason-text">
+              <!-- API response will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Apply Button -->
+          <button id="apply-btn" class="button button-secondary">
+            Figma에 적용하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentText = '';
+    let suggestedText = '';
+    let isLoading = false;
+
+    // DOM Elements
+    const previewText = document.getElementById('preview-text');
+    const checkBtn = document.getElementById('check-btn');
+    const checkBtnText = document.getElementById('check-btn-text');
+    const applyBtn = document.getElementById('apply-btn');
+    const resultSection = document.getElementById('result-section');
+    const suggestionTextEl = document.getElementById('suggestion-text');
+    const reasonTextEl = document.getElementById('reason-text');
+    const alertContainer = document.getElementById('alert-container');
+    const nodeNameBadge = document.getElementById('node-name-badge');
+
+    // API Configuration
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxWyFiCUXQ_yk_5ZXq0sWHPRm-tJ9BQEEwH8LDgt6lkzu37Pbf2nKKN-0uNnkFyfofb3A/exec';
+
+    /**
+     * Show alert message
+     */
+    function showAlert(message, type = 'error') {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.textContent = message;
+      alertContainer.innerHTML = '';
+      alertContainer.appendChild(alertDiv);
+      
+      // Auto hide after 5 seconds
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 5000);
+    }
+
+    /**
+     * Clear alerts
+     */
+    function clearAlerts() {
+      alertContainer.innerHTML = '';
+    }
+
+    /**
+     * Update preview area
+     */
+    function updatePreview(text, hasSelection = true) {
+      if (!hasSelection || !text) {
+        previewText.textContent = text || '텍스트 레이어를 선택해주세요';
+        previewText.className = 'preview-area empty';
+        checkBtn.disabled = true;
+        currentText = '';
+        resultSection.classList.add('hidden');
+        clearAlerts();
+      } else {
+        previewText.textContent = text;
+        previewText.className = 'preview-area';
+        checkBtn.disabled = false;
+        currentText = text;
+      }
+    }
+
+    /**
+     * Set loading state
+     */
+    function setLoading(loading) {
+      isLoading = loading;
+      checkBtn.disabled = loading;
+      
+      if (loading) {
+        checkBtnText.innerHTML = '<span class="spinner"></span>검수 중...';
+      } else {
+        checkBtnText.textContent = 'UX 톤 검수하기';
+      }
+    }
+
+    /**
+     * Call API to check UX writing
+     */
+    async function checkUXWriting() {
+      if (!currentText || isLoading) return;
+
+      setLoading(true);
+      clearAlerts();
+      resultSection.classList.add('hidden');
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            text: currentText
+          }),
+          mode: 'cors'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        // Handle API response
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        // Display results
+        suggestedText = data.suggestion || data.text || currentText;
+        const reason = data.reason || '수정 제안이 생성되었습니다.';
+
+        suggestionTextEl.textContent = suggestedText;
+        reasonTextEl.textContent = reason;
+        resultSection.classList.remove('hidden');
+
+        showAlert('검수가 완료되었습니다!', 'success');
+
+      } catch (error) {
+        console.error('API Error:', error);
+        showAlert(
+          '검수 중 오류가 발생했습니다: ' + error.message + 
+          '\n네트워크 연결을 확인하거나 잠시 후 다시 시도해주세요.',
+          'error'
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /**
+     * Apply suggested text to Figma
+     */
+    function applySuggestion() {
+      if (!suggestedText) return;
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'update-text',
+          text: suggestedText
+        }
+      }, '*');
+    }
+
+    /**
+     * Handle messages from plugin code
+     */
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      
+      switch (msg.type) {
+        case 'selection-changed':
+          if (msg.hasSelection && msg.text) {
+            updatePreview(msg.text, true);
+            // Update node name badge
+            if (msg.nodeName) {
+              nodeNameBadge.textContent = msg.nodeName;
+              nodeNameBadge.classList.remove('hidden');
+            }
+          } else {
+            updatePreview(msg.message || '텍스트 레이어를 선택해주세요', false);
+            nodeNameBadge.classList.add('hidden');
+          }
+          break;
+
+        case 'update-success':
+          showAlert('텍스트가 성공적으로 업데이트되었습니다!', 'success');
+          // Hide result section after successful update
+          setTimeout(() => {
+            resultSection.classList.add('hidden');
+          }, 2000);
+          break;
+
+        case 'update-error':
+          showAlert(msg.message || '업데이트 중 오류가 발생했습니다', 'error');
+          break;
+
+        default:
+          console.log('Unknown message type:', msg.type);
+      }
+    };
+
+    // Event Listeners
+    checkBtn.addEventListener('click', checkUXWriting);
+    applyBtn.addEventListener('click', applySuggestion);
+
+    // Initialize
+    console.log('CX팀 UX Writer 초기화 완료');
+  </script>
+</body>
+</html>
